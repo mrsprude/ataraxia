@@ -2,8 +2,9 @@
 
 | # | Etapa | Status |
 |---|-------|--------|
-| 1 | Base: Next.js, função Python, estilo branco e violeta, menu lateral, páginas vazias | concluída (aguardando validação) |
-| 2 | Acesso: GitHub, Supabase, Vercel, cadastro/login por email, guia de primeiro acesso | planejada |
+| 1 | Base: Next.js, função Python, estilo branco e violeta, menu lateral, páginas vazias | concluída |
+| 2a | Acesso no código: entrar, criar conta, esqueci a senha, sair, guia de primeiro acesso, migration 001 | concluída (aguardando validação com o Supabase) |
+| 2b | Contas: Supabase (migration + URLs), GitHub público `mrsprude/ataraxia`, Vercel | em andamento |
 | 3 | Planos de estudo (Faculdade, Inglês, Pythonando…) com módulos/aulas | planejada |
 | 4 | Planejamento semanal: tempo e planos por dia da semana | planejada |
 | 5 | Registro de estudo ("estudei X por Y minutos") | planejada |

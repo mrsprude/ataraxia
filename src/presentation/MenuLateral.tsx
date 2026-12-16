@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icone, type NomeIcone } from "./Icone";
+import { Marca } from "./Marca";
 
 const ITENS: { href: string; rotulo: string; icone: NomeIcone }[] = [
   { href: "/inicio", rotulo: "Início", icone: "inicio" },
@@ -18,11 +19,7 @@ export function MenuLateral() {
   return (
     <aside className="sidebar">
       <Link href="/inicio" className="marca-app" aria-label="Ataraxia, ir para o Início">
-        <span className="marca-logo" aria-hidden="true">at</span>
-        <span className="marca-textos">
-          <span className="marca-nome">Ataraxia</span>
-          <span className="marca-sub">Planejamento e foco sem ruído</span>
-        </span>
+        <Marca />
       </Link>
       <nav aria-label="Menu principal">
         {ITENS.map((item) => {
@@ -35,6 +32,14 @@ export function MenuLateral() {
           );
         })}
       </nav>
+      <div className="sidebar-rodape">
+        <form action="/auth/sair" method="post">
+          <button className="ghost" type="submit">
+            <Icone nome="sair" tamanho={16} />
+            Sair
+          </button>
+        </form>
+      </div>
     </aside>
   );
 }

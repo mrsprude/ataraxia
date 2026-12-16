@@ -8,8 +8,8 @@ Subtítulo: "Planejamento e foco sem ruído". Logo: "at".
 
 - Frontend: Next.js 15 + React 19 + TypeScript (`strict: true`)
 - Backend: funções Python em `api/` (Vercel Functions), só biblioteca padrão
-- Banco e login: Supabase (Postgres, login por email e senha, RLS) — etapa 2
-- Hospedagem: Vercel, ligada ao GitHub — etapa 2
+- Banco e login: Supabase (Postgres, login por email e senha, RLS)
+- Hospedagem: Vercel, ligada ao GitHub público `mrsprude/ataraxia` (portfólio: nada de dado pessoal no repositório)
 - Agendas: link `.ics` assinável pelo Google Agenda e pelo iCloud (só do Ataraxia para a agenda) — etapa 9
 
 ## Como rodar local (dois terminais, no WSL, em `/home/melli/ataraxia`)
@@ -25,7 +25,8 @@ O Next.js encaminha `/api/*` para o servidor Python local. Não usar `vercel dev
 
 - TypeScript: `npm run lint` (roda `tsc --noEmit`)
 - Python: `python3 -m unittest discover tests` (na raiz do projeto)
-- Vitest e Zod entram quando houver regras de domínio / formulários no front.
+- TypeScript: `npm test` (Vitest; arquivos `*.test.ts` ao lado do código)
+- Validação de entrada com Zod: um esquema por caso de uso em `src/application/`
 
 ## Segurança (obrigatório)
 

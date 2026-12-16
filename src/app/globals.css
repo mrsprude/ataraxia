@@ -83,6 +83,8 @@ h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
 .sidebar nav a:hover { background: var(--soft); }
 .sidebar nav a.ativo { background: var(--accent-soft); font-weight: 600; }
 .sidebar nav a.ativo .icone { color: var(--accent); }
+.sidebar-rodape { padding-top: 14px; border-top: 1px solid var(--line); }
+.sidebar-rodape button { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .conteudo { padding: 36px 40px 56px; max-width: 1120px; width: 100%; }
 
 @media (max-width: 760px) {
@@ -97,6 +99,8 @@ h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
   .marca-textos { display: none; }
   .sidebar nav { flex-direction: row; flex: none; }
   .sidebar nav a { white-space: nowrap; padding: 7px 10px; gap: 6px; font-size: .9rem; }
+  .sidebar-rodape { padding-top: 0; border-top: 0; margin-left: auto; }
+  .sidebar-rodape button { width: auto; padding: 6px 10px; white-space: nowrap; }
   .conteudo { padding: 22px 16px 44px; }
 }
 
@@ -160,10 +164,44 @@ tbody tr:hover { background: color-mix(in srgb, var(--soft) 55%, transparent); }
 }
 .em-breve { border-style: dashed; box-shadow: none; background: transparent; }
 
+button.link { background: none; border: 0; border-radius: 4px; padding: 0; font-weight: 500; color: var(--accent); }
+button.link:hover:not(:disabled) { background: none; text-decoration: underline; }
+code { font-size: .88em; background: var(--soft); padding: 1px 5px; border-radius: 6px; }
+
+/* ---------- Telas de acesso (entrar, nova senha, guia) ---------- */
+.acesso { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 32px 16px; }
+.acesso-marca { display: flex; align-items: center; gap: 12px; }
+.acesso-caixa { width: 100%; max-width: 420px; padding: 28px; margin: 0; }
+.acesso-caixa h1 { font-size: 1.6rem; margin-bottom: .5rem; }
+.guia .acesso-caixa { max-width: 520px; }
+.pilha { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.abas { display: flex; gap: 4px; padding: 4px; margin-bottom: 18px; background: var(--soft); border-radius: 12px; }
+.aba { flex: 1; background: transparent; border: 0; border-radius: 9px; color: var(--muted); font-weight: 500; padding: 7px 10px; }
+.aba:hover:not(:disabled) { background: color-mix(in srgb, var(--card) 60%, transparent); }
+.aba.ativa, .aba.ativa:hover:not(:disabled) { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: var(--sombra); }
+.acesso-rodape { margin: 16px 0 0; font-size: .88rem; text-align: center; }
+.aviso { padding: 10px 14px; border-radius: 12px; background: var(--hero); border: 1px solid var(--hero-line); color: var(--ink); font-size: .9rem; }
+.aviso-ok { margin: 0; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--good) 12%, var(--card)); color: var(--ink); font-size: .9rem; }
+.error { margin: 0; }
+
+.fluxo { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.fluxo li { display: flex; gap: 14px; align-items: flex-start; }
+.fluxo li > span:last-child { display: flex; flex-direction: column; font-size: .92rem; }
+.fluxo-icone { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 11px; background: var(--accent-soft); color: var(--accent); }
+.instalar-lista { margin: 14px 0 0; display: grid; gap: 4px; font-size: .92rem; }
+.instalar-lista dt { font-weight: 600; margin-top: 8px; }
+.instalar-lista dd { margin: 0; color: var(--muted); }
+.guia label { margin-top: 18px; }
+.pontos { display: flex; gap: 6px; justify-content: center; margin: 22px 0 16px; }
+.ponto { width: 8px; height: 8px; border-radius: 99px; background: var(--line-strong); transition: width .2s, background-color .2s; }
+.ponto.ativo { width: 22px; background: var(--accent); }
+.guia-acoes { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.guia-acoes-dir { display: flex; gap: 8px; }
+
 /* ---------- Movimento suave ---------- */
 /* As páginas entram com um leve deslize; quem pede menos movimento no sistema fica sem animação. */
 @keyframes entrar { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.conteudo > * { animation: entrar .35s ease both; }
+.conteudo > *, .acesso > * { animation: entrar .35s ease both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
