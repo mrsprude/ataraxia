@@ -3,13 +3,35 @@
 ```mermaid
 erDiagram
   AUTH_USERS ||--|| PERFIS : "tem"
+  AUTH_USERS ||--o{ PLANOS : "tem"
+  PLANOS ||--o{ AULAS : "tem"
   PERFIS {
     uuid user_id PK "= auth.users.id"
     text nome "opcional, até 60"
     timestamptz guia_concluido_em "null = ver o guia"
     timestamptz criado_em
   }
+  PLANOS {
+    uuid id PK
+    uuid user_id FK
+    text nome "1 a 80"
+    text tipo "faculdade | idioma | curso_online | outro"
+    smallint cor "1 a 6 (--serie-N)"
+    text link "opcional, http(s)"
+    text descricao "opcional, até 500"
+    text situacao "ativo | pausado | concluido"
+    timestamptz criado_em
+  }
+  AULAS {
+    uuid id PK
+    uuid user_id FK
+    uuid plano_id FK "on delete cascade"
+    text titulo "1 a 200"
+    text modulo "opcional, agrupa na tela"
+    int ordem
+    timestamptz concluida_em "null = não concluída"
+  }
 ```
 
-Planejado: planos de estudo, itens (aulas/módulos), planejamento semanal, sessões de estudo, revisões.
+Planejado: planejamento semanal, sessões de estudo, revisões.
 Toda tabela com `user_id` e RLS `user_id = auth.uid()`.

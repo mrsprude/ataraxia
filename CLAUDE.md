@@ -12,7 +12,7 @@ Subtítulo: "Planejamento e foco sem ruído". Logo: "at".
 - Hospedagem: Vercel, ligada ao GitHub público `mrsprude/ataraxia` (portfólio: nada de dado pessoal no repositório)
   (na Vercel só existem `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`; mudou variável → Redeploy)
   (push no `main` = Production; push em outro branch = Preview)
-- Migrations rodadas no Supabase: `001_perfis.sql`.
+- Migrations rodadas no Supabase: `001_perfis.sql`. Pendente: `002_planos.sql`.
 - Agendas: link `.ics` assinável pelo Google Agenda e pelo iCloud (só do Ataraxia para a agenda) — etapa 9
 
 ## Como rodar local (dois terminais, no WSL, em `/home/melli/ataraxia`)
@@ -49,7 +49,8 @@ O Next.js encaminha `/api/*` para o servidor Python local. Não usar `vercel dev
 - SOLID com bom senso. Sem `any`. Type hints em todo o Python.
 - Estilo: CSS próprio em `globals.css` (sem Tailwind), tokens de cor em `:root` (branco e violeta),
   fontes Inter e Fraunces (`next/font`), ícones SVG próprios em `src/presentation/Icone.tsx` (ADR 0002).
-- Gráficos: componentes próprios em SVG, sem biblioteca; cores `--serie-N` validadas para daltonismo.
+- Gráficos e cores de plano: componentes próprios em SVG, sem biblioteca; cores `--serie-1..6` validadas
+  para daltonismo (ADR 0004). A cor nunca aparece sozinha: o nome do plano vai sempre escrito ao lado.
 - Tempo de estudo em **minutos (inteiro)**; datas no fuso `America/Sao_Paulo`.
 - Banco: toda mudança vira nova migration numerada em `supabase/migrations/` (`001_...`).
   Nunca editar migrations já rodadas. Toda tabela nasce com RLS por `user_id = auth.uid()`.

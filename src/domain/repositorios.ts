@@ -1,6 +1,7 @@
 // Contratos (interfaces) que a infraestrutura cumpre. O domínio não sabe que existe Supabase.
 
 import type { Perfil } from "./perfil";
+import type { Aula, DadosPlano, NovaAula, Plano, PlanoResumo, SituacaoPlano } from "./plano";
 
 export interface PerfilRepository {
   /** Perfil de quem está logada; null se ainda não existe. */
@@ -17,4 +18,21 @@ export interface ServicoConta {
   criarConta(email: string, senha: string, urlRetorno: string): Promise<ResultadoCadastro>;
   recuperarSenha(email: string, urlRetorno: string): Promise<void>;
   definirNovaSenha(senha: string): Promise<void>;
+}
+
+
+export interface PlanoRepository {
+  listar(): Promise<PlanoResumo[]>;
+  /** null quando o plano não existe (ou não é da pessoa). */
+  buscar(id: string): Promise<{ plano: Plano; aulas: Aula[] } | null>;
+  /** Devolve o id do plano criado. */
+  criar(dados: DadosPlano): Promise<string>;
+  editar(id: string, dados: DadosPlano): Promise<void>;
+  mudarSituacao(id: string, situacao: SituacaoPlano): Promise<void>;
+  excluir(id: string): Promise<void>;
+  /** Grava as aulas a partir da posição ordemInicial, na ordem recebida. */
+  adicionarAulas(planoId: string, aulas: NovaAula[], ordemInicial: number): Promise<void>;
+  /** concluidaEm null = desmarcar. */
+  marcarAula(aulaId: string, concluidaEm: string | null): Promise<void>;
+  removerAula(aulaId: string): Promise<void>;
 }

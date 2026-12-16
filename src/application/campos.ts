@@ -14,3 +14,6 @@ export const textoOpcional = z
   .string()
   .nullish()
   .transform((t) => (t && t.trim() !== "" ? t.trim() : null));
+
+/** Identificador gerado pelo banco (uuid). */
+export const id = (mensagem = "Item não encontrado.") => z.uuid({ message: mensagem });
