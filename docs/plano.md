@@ -9,7 +9,7 @@
 | 4 | Planejamento semanal: semana-modelo com blocos por dia, copiar dia, totais e gráfico por plano | concluída |
 | 5 | Registro de estudo: sessões com aula opcional, "Feito" nos blocos de hoje, estudos recentes | concluída |
 | 6 | Home: calendário do mês, frequência (folga não quebra) e recorde, calculados na função Python; gráfico das 8 semanas | concluída |
-| 7 | Revisões espaçadas (1, 7, 30 dias) agendadas ao registrar estudo; Revisei, Difícil, Adiar; avulsas | concluída (aguardando migration 005 e validação) |
+| 7 | Revisões espaçadas (1, 7, 30 dias) agendadas ao registrar estudo; Revisei, Difícil, Adiar; avulsas | concluída |
 | 8 | App instalável (PWA) no navegador e no celular | planejada |
 | — | Ideia: modo foco (cronômetro/Pomodoro que registra a sessão ao terminar) | a decidir |
 | 9 | Agendas: link `.ics` para Google Agenda e iCloud | planejada |
