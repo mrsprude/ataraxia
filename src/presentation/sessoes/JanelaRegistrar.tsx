@@ -11,6 +11,7 @@ import type { Aula, Plano } from "@/domain/plano";
 import { formatarMinutos } from "@/domain/semana";
 import { type DadosSessao, dataLocal, type Sessao } from "@/domain/sessao";
 import { SupabasePlanoRepository } from "@/infrastructure/repositorios/planoRepository";
+import { SupabaseRevisaoRepository } from "@/infrastructure/repositorios/revisaoRepository";
 import { SupabaseSessaoRepository } from "@/infrastructure/repositorios/sessaoRepository";
 import { createClient } from "@/infrastructure/supabase/client";
 import { Dialogo } from "../Dialogo";
@@ -46,6 +47,9 @@ function FormSessao({ pedido, planos, onFechar, onSalvo }: { pedido: PedidoRegis
   const [minutos, setMinutos] = useState(String(base.minutos ?? 30));
   const [nota, setNota] = useState(base.nota ?? "");
   const [marcarAula, setMarcarAula] = useState(true);
+  // null = ainda não mexeu: liga sozinho quando há aula escolhida.
+  const [agendarEscolha, setAgendarEscolha] = useState<boolean | null>(null);
+  const [assuntoRevisao, setAssuntoRevisao] = useState("");
   const [aulas, setAulas] = useState<Aula[]>([]);
   const [erro, setErro] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
@@ -70,6 +74,7 @@ function FormSessao({ pedido, planos, onFechar, onSalvo }: { pedido: PedidoRegis
   const concluidas = aulas.filter((a) => a.concluidaEm !== null);
   const aulaEscolhida = aulas.find((a) => a.id === aulaId);
   const rotuloAula = (a: Aula) => (a.modulo ? `${a.modulo} · ${a.titulo}` : a.titulo);
+  const agendarRevisao = agendarEscolha ?? aulaId !== "";
 
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
@@ -81,7 +86,10 @@ function FormSessao({ pedido, planos, onFechar, onSalvo }: { pedido: PedidoRegis
     const r =
       pedido.tipo === "editar"
         ? await editarSessao(sessoes, pedido.sessao.id, entrada)
-        : await registrarSessao(sessoes, new SupabasePlanoRepository(db), { ...entrada, marcarAula });
+        : await registrarSessao(
+            { sessoes, planos: new SupabasePlanoRepository(db), revisoes: new SupabaseRevisaoRepository(db) },
+            { ...entrada, marcarAula, agendarRevisao, assuntoRevisao: assuntoRevisao || nota }
+          );
     if (r.ok) {
       await onSalvo();
       onFechar();
@@ -179,6 +187,21 @@ function FormSessao({ pedido, planos, onFechar, onSalvo }: { pedido: PedidoRegis
           <input type="checkbox" checked={marcarAula} onChange={(e) => setMarcarAula(e.target.checked)} />
           Marcar “{aulaEscolhida.titulo}” como concluída
         </label>
+      )}
+
+      {pedido.tipo === "novo" && (
+        <div className="revisao-opcao">
+          <label className="caixa">
+            <input type="checkbox" checked={agendarRevisao} onChange={(e) => setAgendarEscolha(e.target.checked)} />
+            Agendar revisões (amanhã, depois 7 e 30 dias)
+          </label>
+          {agendarRevisao && !aulaId && (
+            <label>
+              O que revisar?
+              <input maxLength={200} value={assuntoRevisao} placeholder={nota || "Ex.: verbos irregulares"} onChange={(e) => setAssuntoRevisao(e.target.value)} />
+            </label>
+          )}
+        </div>
       )}
 
       <label>

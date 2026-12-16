@@ -8,6 +8,9 @@ erDiagram
   PLANOS ||--o{ BLOCOS_ESTUDO : "aparece em"
   PLANOS ||--o{ SESSOES_ESTUDO : "estudado em"
   AULAS |o--o{ SESSOES_ESTUDO : "opcional"
+  PLANOS ||--o{ REVISOES : "tem"
+  AULAS |o--o{ REVISOES : "opcional"
+  SESSOES_ESTUDO |o--o{ REVISOES : "originou"
   PERFIS {
     uuid user_id PK "= auth.users.id"
     text nome "opcional, até 60"
@@ -52,7 +55,18 @@ erDiagram
     smallint minutos "1 a 720"
     text nota "opcional, até 200"
   }
+  REVISOES {
+    uuid id PK
+    uuid user_id FK
+    uuid plano_id FK "on delete cascade"
+    uuid aula_id FK "opcional, on delete cascade"
+    text assunto "quando não há aula"
+    uuid sessao_id FK "opcional, on delete set null"
+    smallint degrau "1, 2 ou 3"
+    date data_prevista
+    timestamptz feita_em "null = pendente"
+    text resultado "revisei | dificil"
+  }
 ```
 
-Planejado: revisões.
 Toda tabela com `user_id` e RLS `user_id = auth.uid()`.

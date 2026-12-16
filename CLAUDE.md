@@ -12,7 +12,7 @@ Subtítulo: "Planejamento e foco sem ruído". Logo: "at".
 - Hospedagem: Vercel, ligada ao GitHub público `mrsprude/ataraxia` (portfólio: nada de dado pessoal no repositório)
   (na Vercel só existem `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`; mudou variável → Redeploy)
   (push no `main` = Production; push em outro branch = Preview)
-- Migrations rodadas no Supabase: `001_perfis.sql`, `002_planos.sql`, `003_planejamento.sql`, `004_sessoes.sql`.
+- Migrations rodadas no Supabase: `001_perfis.sql`, `002_planos.sql`, `003_planejamento.sql`, `004_sessoes.sql`. Pendente: `005_revisoes.sql`.
 - Agendas: link `.ics` assinável pelo Google Agenda e pelo iCloud (só do Ataraxia para a agenda) — etapa 9
 
 ## Como rodar local (dois terminais, no WSL, em `/home/melli/ataraxia`)

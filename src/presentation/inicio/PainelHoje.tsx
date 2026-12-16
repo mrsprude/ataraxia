@@ -21,6 +21,7 @@ import { type Frequencia, rotuloDias } from "@/domain/frequencia";
 import { buscarFrequencia } from "@/infrastructure/api/frequenciaApi";
 import { SupabaseBlocoRepository } from "@/infrastructure/repositorios/blocoRepository";
 import { SupabasePlanoRepository } from "@/infrastructure/repositorios/planoRepository";
+import { SupabaseRevisaoRepository } from "@/infrastructure/repositorios/revisaoRepository";
 import { SupabaseSessaoRepository } from "@/infrastructure/repositorios/sessaoRepository";
 import { createClient } from "@/infrastructure/supabase/client";
 import { PontoCor } from "../planos/Progresso";
@@ -39,6 +40,7 @@ export function PainelHoje() {
   const [mes, setMes] = useState(() => dataLocal(new Date()).slice(0, 7));
   const [freq, setFreq] = useState<Frequencia | null>(null);
   const [erroFreq, setErroFreq] = useState<string | null>(null);
+  const [revisoesHoje, setRevisoesHoje] = useState<number | null>(null);
 
   // A frequência vem da função Python; se ela falhar, o resto da tela continua funcionando.
   const carregarFrequencia = useCallback(async (chave: string) => {
@@ -68,6 +70,11 @@ export function PainelHoje() {
       setBlocos(b);
       setSessoes(s);
       setErro(null);
+      // Revisões para hoje (inclui atrasadas). Se falhar, só some o aviso.
+      new SupabaseRevisaoRepository(db)
+        .listarPendentes()
+        .then((r) => setRevisoesHoje(r.filter((x) => x.dataPrevista <= agora).length))
+        .catch(() => setRevisoesHoje(null));
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Erro ao carregar.");
     }
@@ -139,6 +146,12 @@ export function PainelHoje() {
                 Registrar estudo
               </button>
             </div>
+            {revisoesHoje !== null && revisoesHoje > 0 && (
+              <Link href="/revisoes" className="link-revisoes">
+                <span>{revisoesHoje === 1 ? "1 revisão para hoje" : `${revisoesHoje} revisões para hoje`}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
             {situacao.length === 0 ? (
               <p className="muted">
                 Nada planejado para hoje. <Link href="/planejamento">Montar a semana</Link>

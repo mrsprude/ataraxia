@@ -3,9 +3,9 @@
 ```mermaid
 flowchart LR
   subgraph Front["Front (Next.js)"]
-    app["src/app (rotas: entrar, boas-vindas, nova-senha, auth/*, (app)/*, planos/[id], planejamento)"] --> pres["src/presentation (telas, menu, guia, planos, planejamento, início, registrar estudo, gráficos SVG, ícones)"]
-    pres --> appl["src/application (conta, guia, planos, aulas, blocos da semana, sessões)"]
-    appl --> dom["src/domain (perfil, plano, semana, sessão, frequência, contratos)"]
+    app["src/app (rotas: entrar, boas-vindas, nova-senha, auth/*, (app)/*, planos/[id], planejamento, revisoes)"] --> pres["src/presentation (telas, menu, guia, planos, planejamento, início, registrar estudo, revisões, gráficos SVG, ícones)"]
+    pres --> appl["src/application (conta, guia, planos, aulas, blocos da semana, sessões, revisões)"]
+    appl --> dom["src/domain (perfil, plano, semana, sessão, frequência, revisão, contratos)"]
     infra["src/infrastructure (Supabase: repositórios e middleware; api/frequenciaApi)"] --> dom
     pres --> infra
   end
@@ -16,7 +16,7 @@ flowchart LR
     api --> binfra
   end
   infra -- "GET /api/frequencia + token" --> api
-  db[("Supabase: auth, perfis, planos, aulas, blocos_estudo, sessoes_estudo")]
+  db[("Supabase: auth, perfis, planos, aulas, blocos_estudo, sessoes_estudo, revisoes")]
   infra --> db
   binfra -- "token da pessoa (RLS)" --> db
 ```

@@ -383,6 +383,28 @@ label.caixa input { width: 17px; height: 17px; accent-color: var(--accent); padd
 .tabela-dados table { margin-top: 8px; }
 th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 
+/* ---------- Revisões ---------- */
+.revisoes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.revisao {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 11px 12px 11px 14px; background: var(--soft); border-left: 4px solid var(--cor-plano, var(--accent)); border-radius: 12px;
+}
+.revisao-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 260px; }
+.revisao-plano { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.revisao-titulo { font-size: 1rem; overflow-wrap: anywhere; }
+.revisao-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .82rem; }
+.revisao-meta .badge { background: var(--card); }
+.badge.atrasada { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+.badge.dificil { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); background: color-mix(in srgb, var(--bad) 8%, var(--card)); font-weight: 600; }
+.revisao-acoes { display: flex; align-items: center; gap: 6px; }
+.revisao-acoes .icone-botao { opacity: .55; }
+.revisao:hover .icone-botao { opacity: 1; }
+.feita-item { cursor: default; }
+.feita-item:hover { background: none !important; }
+.revisao-opcao { display: flex; flex-direction: column; gap: 10px; padding: 12px; background: var(--soft); border-radius: 12px; }
+.link-revisoes { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--ink); font-weight: 600; font-size: .9rem; }
+.link-revisoes:hover { background: color-mix(in srgb, var(--accent-soft) 70%, var(--accent) 12%); }
+
 /* ---------- Telas de acesso (entrar, nova senha, guia) ---------- */
 .acesso { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 32px 16px; }
 .acesso-marca { display: flex; align-items: center; gap: 12px; }

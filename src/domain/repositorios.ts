@@ -3,6 +3,7 @@
 import type { Perfil } from "./perfil";
 import type { Bloco, DadosBloco, DiaSemana } from "./semana";
 import type { DadosSessao, SessaoDetalhada } from "./sessao";
+import type { NovaRevisao, ResultadoRevisao, Revisao } from "./revisao";
 import type { Aula, DadosPlano, NovaAula, Plano, PlanoResumo, SituacaoPlano } from "./plano";
 
 export interface PerfilRepository {
@@ -59,4 +60,17 @@ export interface SessaoRepository {
   criar(dados: DadosSessao): Promise<string>;
   editar(id: string, dados: DadosSessao): Promise<void>;
   remover(id: string): Promise<void>;
+}
+
+export interface RevisaoRepository {
+  /** Todas as revisões ainda não feitas. */
+  listarPendentes(): Promise<Revisao[]>;
+  /** Revisões feitas a partir do instante ISO informado, da mais recente para a mais antiga. */
+  listarFeitasDesde(instante: string): Promise<Revisao[]>;
+  /** Devolve o id da revisão criada. */
+  criar(nova: NovaRevisao): Promise<string>;
+  responder(id: string, resultado: ResultadoRevisao, quando: string): Promise<void>;
+  mudarData(id: string, dataPrevista: string): Promise<void>;
+  excluir(id: string): Promise<void>;
+  temPendenteDaAula(aulaId: string): Promise<boolean>;
 }

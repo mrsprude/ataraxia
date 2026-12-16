@@ -1,10 +1,5 @@
-import { CabecalhoPagina, EmBreve } from "@/presentation/EmBreve";
+import { PaginaRevisoes } from "@/presentation/revisoes/PaginaRevisoes";
 
 export default function Revisoes() {
-  return (
-    <>
-      <CabecalhoPagina rotulo="Para não esquecer" titulo="Revisões" />
-      <EmBreve etapa="etapa 7">As revisões serão geradas a partir do que você estudou, em intervalos crescentes.</EmBreve>
-    </>
-  );
+  return <PaginaRevisoes />;
 }
