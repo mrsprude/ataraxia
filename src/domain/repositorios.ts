@@ -1,6 +1,7 @@
 // Contratos (interfaces) que a infraestrutura cumpre. O domínio não sabe que existe Supabase.
 
 import type { Perfil } from "./perfil";
+import type { Bloco, DadosBloco, DiaSemana } from "./semana";
 import type { Aula, DadosPlano, NovaAula, Plano, PlanoResumo, SituacaoPlano } from "./plano";
 
 export interface PerfilRepository {
@@ -35,4 +36,15 @@ export interface PlanoRepository {
   /** concluidaEm null = desmarcar. */
   marcarAula(aulaId: string, concluidaEm: string | null): Promise<void>;
   removerAula(aulaId: string): Promise<void>;
+}
+
+export interface BlocoRepository {
+  listar(): Promise<Bloco[]>;
+  /** Devolve o id do bloco criado. */
+  criar(dados: DadosBloco): Promise<string>;
+  criarVarios(dados: DadosBloco[]): Promise<void>;
+  editar(id: string, dados: DadosBloco): Promise<void>;
+  remover(id: string): Promise<void>;
+  /** Apaga todos os blocos dos dias informados. */
+  removerDosDias(dias: DiaSemana[]): Promise<void>;
 }

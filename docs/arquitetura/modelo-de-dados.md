@@ -5,6 +5,7 @@ erDiagram
   AUTH_USERS ||--|| PERFIS : "tem"
   AUTH_USERS ||--o{ PLANOS : "tem"
   PLANOS ||--o{ AULAS : "tem"
+  PLANOS ||--o{ BLOCOS_ESTUDO : "aparece em"
   PERFIS {
     uuid user_id PK "= auth.users.id"
     text nome "opcional, até 60"
@@ -31,7 +32,16 @@ erDiagram
     int ordem
     timestamptz concluida_em "null = não concluída"
   }
+  BLOCOS_ESTUDO {
+    uuid id PK
+    uuid user_id FK
+    uuid plano_id FK "on delete cascade"
+    smallint dia_semana "0 = segunda … 6 = domingo"
+    smallint minutos "5 a 720"
+    time inicio "opcional (agenda)"
+    text nota "opcional, até 120"
+  }
 ```
 
-Planejado: planejamento semanal, sessões de estudo, revisões.
+Planejado: sessões de estudo, revisões.
 Toda tabela com `user_id` e RLS `user_id = auth.uid()`.

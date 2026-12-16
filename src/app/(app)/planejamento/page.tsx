@@ -1,10 +1,5 @@
-import { CabecalhoPagina, EmBreve } from "@/presentation/EmBreve";
+import { PaginaPlanejamento } from "@/presentation/planejamento/PaginaPlanejamento";
 
 export default function Planejamento() {
-  return (
-    <>
-      <CabecalhoPagina rotulo="Sua semana" titulo="Planejamento" />
-      <EmBreve etapa="etapa 4">Defina quanto tempo e quais planos estudar em cada dia da semana.</EmBreve>
-    </>
-  );
+  return <PaginaPlanejamento />;
 }
