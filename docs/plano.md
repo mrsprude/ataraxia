@@ -3,8 +3,8 @@
 | # | Etapa | Status |
 |---|-------|--------|
 | 1 | Base: Next.js, função Python, estilo branco e violeta, menu lateral, páginas vazias | concluída |
-| 2a | Acesso no código: entrar, criar conta, esqueci a senha, sair, guia de primeiro acesso, migration 001 | concluída (aguardando validação com o Supabase) |
-| 2b | Contas: Supabase (migration + URLs), GitHub público `mrsprude/ataraxia`, Vercel | em andamento |
+| 2a | Acesso no código: entrar, criar conta, esqueci a senha, sair, guia de primeiro acesso, migration 001 | concluída |
+| 2b | Contas: Supabase (migration 001 + URLs), GitHub público `mrsprude/ataraxia`, Vercel (variáveis + deploy) | concluída |
 | 3 | Planos de estudo (Faculdade, Inglês, Pythonando…) com módulos/aulas | planejada |
 | 4 | Planejamento semanal: tempo e planos por dia da semana | planejada |
 | 5 | Registro de estudo ("estudei X por Y minutos") | planejada |
@@ -17,3 +17,6 @@
 
 - `npm audit` aponta falhas no PostCSS usado internamente pelo Next.js 15 (só no build, não no site).
   A correção exige Next.js 16, fora da stack decidida; reavaliar quando houver atualização do 15.
+- Na Vercel só existem `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Ao criar ou mudar
+  uma variável `NEXT_PUBLIC_*`, é preciso **Redeploy** (ela entra no site na hora do build).
+- O `.env.example` vai para o GitHub público: deve ficar sempre em branco.
