@@ -5,7 +5,7 @@
 | 1 | Base: Next.js, função Python, estilo branco e violeta, menu lateral, páginas vazias | concluída |
 | 2a | Acesso no código: entrar, criar conta, esqueci a senha, sair, guia de primeiro acesso, migration 001 | concluída |
 | 2b | Contas: Supabase (migration 001 + URLs), GitHub público `mrsprude/ataraxia`, Vercel (variáveis + deploy) | concluída |
-| 3 | Planos de estudo (Faculdade, Inglês, Pythonando…) com aulas, módulos, progresso e cores validadas | concluída (aguardando migration 002 e validação) |
+| 3 | Planos de estudo (Faculdade, Inglês, Pythonando…) com aulas, módulos, progresso e cores validadas | concluída |
 | 4 | Planejamento semanal: tempo e planos por dia da semana | planejada |
 | 5 | Registro de estudo ("estudei X por Y minutos") | planejada |
 | 6 | Home: resumo do dia, calendário do mês, frequência e melhor frequência (gráficos validados para daltonismo) | planejada |
