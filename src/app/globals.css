@@ -1,39 +1,39 @@
-/* Ataraxia — paleta fria de estudo: fundo azul-névoa, violeta como cor principal, azul nos destaques. */
+/* Ataraxia — fundo branco, violeta como cor principal e tons lilás de apoio. */
 :root {
-  --bg: #f5f6fb;          /* fundo da página */
-  --card: #ffffff;        /* cards */
-  --soft: #eceef8;        /* fundos suaves: hover, blocos de número */
-  --ink: #1c2140;         /* texto (azul-marinho quase preto) */
-  --muted: #5b6185;       /* texto secundário (contraste ≥ 5,5:1 no fundo) */
-  --line: #e1e4f0;        /* bordas */
-  --line-strong: #cdd2e6;
-  --accent: #5146c2;      /* violeta-índigo (texto branco em cima: ≥ 7:1) */
+  --bg: #ffffff;          /* fundo da página */
+  --card: #ffffff;        /* cards (separados do fundo pela borda e pela sombra) */
+  --soft: #f5f3fd;        /* fundos suaves: hover, blocos de número */
+  --ink: #221c3d;         /* texto (roxo-escuro quase preto) */
+  --muted: #635c80;       /* texto secundário */
+  --line: #ebe8f5;        /* bordas */
+  --line-strong: #d9d4ec;
+  --accent: #5146c2;      /* violeta (texto branco em cima) */
   --accent-ink: #ffffff;
-  --accent-soft: #e9e7fa; /* fundo do item ativo do menu */
-  --hero: #e7edfc;        /* faixa de destaque (azul suave) */
-  --hero-line: #d3ddf6;
-  --hero-ink: #34508f;
+  --accent-soft: #eeebfb; /* fundo do item ativo do menu */
+  --hero: #f1edfd;        /* faixa de destaque (lilás suave) */
+  --hero-line: #e2dcf8;
+  --hero-ink: #5146c2;
   --bad: #b3364a;
   --good: #2b7a6a;
-  --sombra: 0 1px 2px rgb(30 35 80 / .04), 0 4px 16px rgb(30 35 80 / .05);
+  --sombra: 0 1px 2px rgb(60 40 120 / .05), 0 4px 16px rgb(60 40 120 / .05);
   --raio: 16px;
   /* --serie-N (cores dos gráficos): planejado para a etapa da Home, validado para daltonismo. */
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #12142a;
-    --card: #1a1d38;
-    --soft: #252947;
-    --ink: #e8eaf7;
-    --muted: #a3a8cc;
-    --line: #262a4a;
-    --line-strong: #343963;
+    --bg: #16131f;
+    --card: #1e1a2b;
+    --soft: #292339;
+    --ink: #ece8f7;
+    --muted: #a9a1c6;
+    --line: #2a2440;
+    --line-strong: #3a3256;
     --accent: #a39bf2;
-    --accent-ink: #15132e;
-    --accent-soft: #2a2752;
-    --hero: #1b2445;
-    --hero-line: #2a3766;
-    --hero-ink: #a9bbef;
+    --accent-ink: #17132b;
+    --accent-soft: #2c2650;
+    --hero: #221c36;
+    --hero-line: #352c55;
+    --hero-ink: #c3bbf7;
     --bad: #f0849a;
     --good: #6cc8b2;
     --sombra: 0 1px 2px rgb(0 0 0 / .25);
@@ -68,7 +68,7 @@ h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
 .marca-app { display: flex; align-items: center; gap: 12px; padding: 4px 8px 8px; color: var(--ink); }
 .marca-logo {
   display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #2f6fd6));
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #a78bfa));
   color: var(--accent-ink); font-weight: 700; letter-spacing: -.02em;
 }
 .marca-textos { display: flex; flex-direction: column; line-height: 1.2; }

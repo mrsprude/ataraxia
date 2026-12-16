@@ -2,7 +2,7 @@
 
 | # | Etapa | Status |
 |---|-------|--------|
-| 1 | Base: Next.js, função Python, estilo azul/violeta, menu lateral, páginas vazias | concluída (aguardando validação) |
+| 1 | Base: Next.js, função Python, estilo branco e violeta, menu lateral, páginas vazias | concluída (aguardando validação) |
 | 2 | Acesso: GitHub, Supabase, Vercel, cadastro/login por email, guia de primeiro acesso | planejada |
 | 3 | Planos de estudo (Faculdade, Inglês, Pythonando…) com módulos/aulas | planejada |
 | 4 | Planejamento semanal: tempo e planos por dia da semana | planejada |

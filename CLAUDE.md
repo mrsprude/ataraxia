@@ -43,7 +43,7 @@ O Next.js encaminha `/api/*` para o servidor Python local. Não usar `vercel dev
 - Backend: `api/` (handlers finos), `backend/domain`, `backend/application`, `backend/infrastructure`, `tests/`.
   O caso de uso recebe o repositório por parâmetro.
 - SOLID com bom senso. Sem `any`. Type hints em todo o Python.
-- Estilo: CSS próprio em `globals.css` (sem Tailwind), tokens de cor em `:root` (azul e violeta),
+- Estilo: CSS próprio em `globals.css` (sem Tailwind), tokens de cor em `:root` (branco e violeta),
   fontes Inter e Fraunces (`next/font`), ícones SVG próprios em `src/presentation/Icone.tsx` (ADR 0002).
 - Gráficos: componentes próprios em SVG, sem biblioteca; cores `--serie-N` validadas para daltonismo.
 - Tempo de estudo em **minutos (inteiro)**; datas no fuso `America/Sao_Paulo`.
