@@ -1,0 +1,66 @@
+# Ataraxia — instruções para o Claude
+
+App para acompanhar estudos: planos de estudo, planejamento semanal, registro do que foi estudado,
+revisões e frequência. **Um espaço por usuário** (sem compartilhamento). Idioma: português do Brasil.
+Subtítulo: "Planejamento e foco sem ruído". Logo: "at".
+
+## Stack (decidida, não mudar)
+
+- Frontend: Next.js 15 + React 19 + TypeScript (`strict: true`)
+- Backend: funções Python em `api/` (Vercel Functions), só biblioteca padrão
+- Banco e login: Supabase (Postgres, login por email e senha, RLS) — etapa 2
+- Hospedagem: Vercel, ligada ao GitHub — etapa 2
+- Agendas: link `.ics` assinável pelo Google Agenda e pelo iCloud (só do Ataraxia para a agenda) — etapa 9
+
+## Como rodar local (dois terminais, no WSL, em `/home/melli/ataraxia`)
+
+```bash
+npm run dev          # terminal 1: Next.js em http://localhost:3000
+python3 dev_api.py   # terminal 2: funções Python em http://127.0.0.1:8000
+```
+
+O Next.js encaminha `/api/*` para o servidor Python local. Não usar `vercel dev`.
+
+## Testes e checagens
+
+- TypeScript: `npm run lint` (roda `tsc --noEmit`)
+- Python: `python3 -m unittest discover tests` (na raiz do projeto)
+- Vitest e Zod entram quando houver regras de domínio / formulários no front.
+
+## Segurança (obrigatório)
+
+- **Nunca** pedir, ler ou usar a Secret key do Supabase (`sb_secret_...`) nem chave de administrador.
+- Nunca colocar chaves no código, em commits ou em logs. Não abrir `.env` / `.env.local`.
+- A função Python chama o Supabase com o token do usuário logado, para a RLS continuar valendo.
+
+## Regras de arquitetura
+
+- Clean Architecture. Dependências apontam para dentro:
+  `app/` e `presentation/` → `application/` → `domain/` ← `infrastructure/`.
+  O domínio não importa Supabase, Next.js nem framework.
+- Frontend: `src/domain`, `src/application` (um caso de uso por arquivo), `src/infrastructure`,
+  `src/presentation`, `src/app` (rotas finas).
+- Backend: `api/` (handlers finos), `backend/domain`, `backend/application`, `backend/infrastructure`, `tests/`.
+  O caso de uso recebe o repositório por parâmetro.
+- SOLID com bom senso. Sem `any`. Type hints em todo o Python.
+- Estilo: CSS próprio em `globals.css` (sem Tailwind), tokens de cor em `:root` (azul e violeta),
+  fontes Inter e Fraunces (`next/font`), ícones SVG próprios em `src/presentation/Icone.tsx` (ADR 0002).
+- Gráficos: componentes próprios em SVG, sem biblioteca; cores `--serie-N` validadas para daltonismo.
+- Tempo de estudo em **minutos (inteiro)**; datas no fuso `America/Sao_Paulo`.
+- Banco: toda mudança vira nova migration numerada em `supabase/migrations/` (`001_...`).
+  Nunca editar migrations já rodadas. Toda tabela nasce com RLS por `user_id = auth.uid()`.
+
+## Regras de trabalho (a usuária está começando na programação)
+
+1. Antes de mexer em arquivos: plano objetivo (até 15 linhas) e esperar "pode seguir".
+2. Passos pequenos. Ao fim de cada passo: 2–3 frases sobre o que mudou e como testar.
+3. Explicar cada termo técnico em uma frase na primeira vez que aparecer.
+4. Tarefas fora do código (Supabase, Vercel, GitHub): passo a passo numerado com o nome exato dos menus.
+5. Não apagar nem reescrever o que não precisa. Avisar o motivo antes de instalar dependência.
+6. Trabalhar sempre no WSL, com caminhos Linux.
+
+## Documentação viva
+
+- `docs/plano.md`: status das etapas. Atualizar ao concluir cada etapa.
+- `docs/arquitetura/` (Mermaid), `docs/bpmn/`, `docs/adr/`.
+- Atualizar diagramas no mesmo passo em que o código mudar. Marcar o que não existe como "planejado".

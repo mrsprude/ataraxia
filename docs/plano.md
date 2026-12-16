@@ -1,0 +1,18 @@
+# Plano do Ataraxia
+
+| # | Etapa | Status |
+|---|-------|--------|
+| 1 | Base: Next.js, função Python, estilo azul/violeta, menu lateral, páginas vazias | concluída (aguardando validação) |
+| 2 | Acesso: GitHub, Supabase, Vercel, cadastro/login por email, guia de primeiro acesso | planejada |
+| 3 | Planos de estudo (Faculdade, Inglês, Pythonando…) com módulos/aulas | planejada |
+| 4 | Planejamento semanal: tempo e planos por dia da semana | planejada |
+| 5 | Registro de estudo ("estudei X por Y minutos") | planejada |
+| 6 | Home: resumo do dia, calendário do mês, frequência e melhor frequência (gráficos validados para daltonismo) | planejada |
+| 7 | Revisões espaçadas geradas a partir do que foi estudado | planejada |
+| 8 | App instalável (PWA) no navegador e no celular | planejada |
+| 9 | Agendas: link `.ics` para Google Agenda e iCloud | planejada |
+
+## Observações
+
+- `npm audit` aponta falhas no PostCSS usado internamente pelo Next.js 15 (só no build, não no site).
+  A correção exige Next.js 16, fora da stack decidida; reavaliar quando houver atualização do 15.

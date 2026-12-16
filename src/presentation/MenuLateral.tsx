@@ -1,0 +1,40 @@
+"use client";
+
+// Menu das telas internas: coluna à esquerda no computador, barra no topo no celular.
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Icone, type NomeIcone } from "./Icone";
+
+const ITENS: { href: string; rotulo: string; icone: NomeIcone }[] = [
+  { href: "/inicio", rotulo: "Início", icone: "inicio" },
+  { href: "/planos", rotulo: "Planos de estudo", icone: "planos" },
+  { href: "/planejamento", rotulo: "Planejamento", icone: "planejamento" },
+  { href: "/revisoes", rotulo: "Revisões", icone: "revisoes" },
+];
+
+export function MenuLateral() {
+  const caminho = usePathname();
+  return (
+    <aside className="sidebar">
+      <Link href="/inicio" className="marca-app" aria-label="Ataraxia, ir para o Início">
+        <span className="marca-logo" aria-hidden="true">at</span>
+        <span className="marca-textos">
+          <span className="marca-nome">Ataraxia</span>
+          <span className="marca-sub">Planejamento e foco sem ruído</span>
+        </span>
+      </Link>
+      <nav aria-label="Menu principal">
+        {ITENS.map((item) => {
+          const ativo = caminho === item.href || caminho.startsWith(item.href + "/");
+          return (
+            <Link key={item.href} href={item.href} className={ativo ? "ativo" : undefined} aria-current={ativo ? "page" : undefined}>
+              <Icone nome={item.icone} />
+              <span>{item.rotulo}</span>
+            </Link>
+          );
+        })}
+      </nav>
+    </aside>
+  );
+}
