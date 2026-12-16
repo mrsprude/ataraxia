@@ -8,7 +8,7 @@
 | 3 | Planos de estudo (Faculdade, Inglês, Pythonando…) com aulas, módulos, progresso e cores validadas | concluída |
 | 4 | Planejamento semanal: semana-modelo com blocos por dia, copiar dia, totais e gráfico por plano | concluída |
 | 5 | Registro de estudo: sessões com aula opcional, "Feito" nos blocos de hoje, estudos recentes | concluída |
-| 6 | Home: calendário do mês, frequência (folga não quebra) e recorde, calculados na função Python; gráfico das 8 semanas | concluída (aguardando validação) |
+| 6 | Home: calendário do mês, frequência (folga não quebra) e recorde, calculados na função Python; gráfico das 8 semanas | concluída |
 | 7 | Revisões espaçadas geradas a partir do que foi estudado | planejada |
 | 8 | App instalável (PWA) no navegador e no celular | planejada |
 | — | Ideia: modo foco (cronômetro/Pomodoro que registra a sessão ao terminar) | a decidir |
