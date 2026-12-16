@@ -15,6 +15,7 @@ import { removerAula } from "@/application/removerAula";
 import { agruparPorModulo, type Aula, type Plano, progresso, SITUACOES, type SituacaoPlano, TIPOS } from "@/domain/plano";
 import { SupabasePlanoRepository } from "@/infrastructure/repositorios/planoRepository";
 import { createClient } from "@/infrastructure/supabase/client";
+import { JanelaRegistrar, type PedidoRegistro } from "../sessoes/JanelaRegistrar";
 import { FormPlano } from "./FormPlano";
 import { BarraProgresso, PontoCor } from "./Progresso";
 
@@ -29,6 +30,7 @@ export function DetalhePlano({ planoId }: { planoId: string }) {
   const [estado, setEstado] = useState<"carregando" | "ok" | "nao-encontrado">("carregando");
   const [erro, setErro] = useState<string | null>(null);
   const [editando, setEditando] = useState(false);
+  const [pedido, setPedido] = useState<PedidoRegistro | null>(null);
 
   const carregar = useCallback(async () => {
     try {
@@ -112,9 +114,12 @@ export function DetalhePlano({ planoId }: { planoId: string }) {
           </h1>
         </div>
         {!editando && (
-          <button className="ghost" onClick={() => setEditando(true)}>
-            Editar plano
-          </button>
+          <span className="acoes">
+            {plano.situacao === "ativo" && <button onClick={() => setPedido({ tipo: "novo", inicial: { planoId: plano.id } })}>Registrar estudo</button>}
+            <button className="ghost" onClick={() => setEditando(true)}>
+              Editar plano
+            </button>
+          </span>
         )}
       </header>
 
@@ -186,6 +191,8 @@ export function DetalhePlano({ planoId }: { planoId: string }) {
           </ul>
         </section>
       ))}
+
+      <JanelaRegistrar pedido={pedido} planos={[plano]} onFechar={() => setPedido(null)} onSalvo={carregar} />
     </div>
   );
 }

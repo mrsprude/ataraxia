@@ -2,6 +2,7 @@
 
 import type { Perfil } from "./perfil";
 import type { Bloco, DadosBloco, DiaSemana } from "./semana";
+import type { DadosSessao, SessaoDetalhada } from "./sessao";
 import type { Aula, DadosPlano, NovaAula, Plano, PlanoResumo, SituacaoPlano } from "./plano";
 
 export interface PerfilRepository {
@@ -47,4 +48,13 @@ export interface BlocoRepository {
   remover(id: string): Promise<void>;
   /** Apaga todos os blocos dos dias informados. */
   removerDosDias(dias: DiaSemana[]): Promise<void>;
+}
+
+export interface SessaoRepository {
+  /** Sessões com data a partir de "AAAA-MM-DD" (inclusive), da mais recente para a mais antiga. */
+  listarDesde(data: string): Promise<SessaoDetalhada[]>;
+  /** Devolve o id da sessão criada. */
+  criar(dados: DadosSessao): Promise<string>;
+  editar(id: string, dados: DadosSessao): Promise<void>;
+  remover(id: string): Promise<void>;
 }

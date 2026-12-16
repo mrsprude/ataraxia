@@ -7,10 +7,11 @@
 | 2b | Contas: Supabase (migration 001 + URLs), GitHub público `mrsprude/ataraxia`, Vercel (variáveis + deploy) | concluída |
 | 3 | Planos de estudo (Faculdade, Inglês, Pythonando…) com aulas, módulos, progresso e cores validadas | concluída |
 | 4 | Planejamento semanal: semana-modelo com blocos por dia, copiar dia, totais e gráfico por plano | concluída |
-| 5 | Registro de estudo ("estudei X por Y minutos") | planejada |
-| 6 | Home: resumo do dia, calendário do mês, frequência e melhor frequência (gráficos validados para daltonismo) | planejada |
+| 5 | Registro de estudo: sessões com aula opcional, "Feito" nos blocos de hoje, estudos recentes | concluída (aguardando migration 004 e validação) |
+| 6 | Home: calendário do mês, frequência e melhor frequência (o resumo do dia já existe) (gráficos validados para daltonismo) | planejada |
 | 7 | Revisões espaçadas geradas a partir do que foi estudado | planejada |
 | 8 | App instalável (PWA) no navegador e no celular | planejada |
+| — | Ideia: modo foco (cronômetro/Pomodoro que registra a sessão ao terminar) | a decidir |
 | 9 | Agendas: link `.ics` para Google Agenda e iCloud | planejada |
 
 ## Observações
