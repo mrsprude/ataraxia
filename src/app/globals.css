@@ -24,6 +24,9 @@
   --serie-4: #f2a600;     /* amarelo */
   --serie-5: #ee7fac;     /* magenta */
   --serie-6: #008a17;     /* verde */
+  /* Calendário: um só tom (violeta), claro → escuro = menos → mais estudo. Texto: --cal-tinta-N. */
+  --cal-1: #ece8fc; --cal-2: #c4b9f4; --cal-3: #8f7ce9; --cal-4: #5a3fcf;
+  --cal-tinta-1: var(--ink); --cal-tinta-2: var(--ink); --cal-tinta-3: var(--ink); --cal-tinta-4: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -49,6 +52,8 @@
     --serie-4: #d28e05;
     --serie-5: #e24d8b;
     --serie-6: #0aac23;
+    --cal-1: #2f2852; --cal-2: #463b86; --cal-3: #6f5bd4; --cal-4: #a99cf3;
+    --cal-tinta-1: #ffffff; --cal-tinta-2: #ffffff; --cal-tinta-3: #ffffff; --cal-tinta-4: #17132b;
   }
 }
 * { box-sizing: border-box; }
@@ -314,6 +319,69 @@ label.caixa input { width: 17px; height: 17px; accent-color: var(--accent); padd
 .recente-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .recente-texto .muted { font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .recente-min { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- Início: calendário e frequência ---------- */
+.ritmo { margin-top: 16px; }
+.ritmo-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.abas-compactas { margin-bottom: 0; min-width: 240px; }
+.mes-nav { display: flex; align-items: center; gap: 4px; }
+.mes-nome { font-family: var(--fonte-titulo), Georgia, serif; font-weight: 600; min-width: 10.5em; text-align: center; }
+.mes-nav .icone-botao { opacity: 1; font-size: 1.4rem; color: var(--ink); }
+.mes-nav .icone-botao:disabled { opacity: .3; }
+.mes-nav .icone-botao:hover:not(:disabled) { color: var(--accent); }
+.calendario-grade { table-layout: fixed; border-collapse: separate; border-spacing: 4px; margin: 0 -4px; width: calc(100% + 8px); }
+.calendario-grade th { text-align: center; border: 0; padding: 2px 0 4px; }
+.calendario-grade td { border: 0; padding: 0; }
+.calendario-grade tbody tr:hover { background: none; }
+.cal-dia {
+  width: 100%; aspect-ratio: 1.25; min-height: 44px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  padding: 6px 7px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 400; text-align: left;
+}
+.cal-dia:hover:not(:disabled) { background: var(--soft); border-color: var(--line-strong); }
+.cal-dia:disabled { opacity: .45; cursor: default; }
+.cal-dia.nivel-1 { background: var(--cal-1); color: var(--cal-tinta-1); border-color: transparent; }
+.cal-dia.nivel-2 { background: var(--cal-2); color: var(--cal-tinta-2); border-color: transparent; }
+.cal-dia.nivel-3 { background: var(--cal-3); color: var(--cal-tinta-3); border-color: transparent; }
+.cal-dia.nivel-4 { background: var(--cal-4); color: var(--cal-tinta-4); border-color: transparent; }
+.cal-dia[class*="nivel-"]:not(.nivel-0):hover:not(:disabled) { filter: brightness(.96); }
+.cal-dia.hoje { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent); }
+.cal-dia.escolhido { outline: 2px solid var(--ink); outline-offset: 1px; }
+.cal-numero { font-size: .8rem; font-weight: 600; line-height: 1; }
+.cal-min { font-size: .72rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+@media (max-width: 600px) { .cal-dia { aspect-ratio: 1; padding: 4px; } .cal-min { font-size: .62rem; } }
+.cal-legenda { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; font-size: .8rem; color: var(--muted); }
+.cal-amostra { width: 16px; height: 16px; border-radius: 4px; }
+.cal-amostra.nivel-1 { background: var(--cal-1); } .cal-amostra.nivel-2 { background: var(--cal-2); }
+.cal-amostra.nivel-3 { background: var(--cal-3); } .cal-amostra.nivel-4 { background: var(--cal-4); }
+.cal-legenda-faixas { margin-left: 8px; }
+.dia-detalhe { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.dia-detalhe h3 { font-size: 1rem; margin: 0 0 6px; }
+.dia-detalhe .recente { cursor: default; }
+
+.numeros-mes { margin-bottom: 18px; }
+.numero-mes { background: var(--soft); border-radius: 14px; padding: 14px 16px; }
+.numero-mes small { display: block; color: var(--muted); font-size: .82rem; }
+.numero-mes strong { font-family: var(--fonte-titulo), Georgia, serif; font-size: 1.6rem; font-weight: 600; }
+.grafico-titulo { font-size: 1rem; margin: 0 0 6px; }
+.grafico-semanas { margin: 0; }
+.grafico-semanas svg { width: 100%; height: auto; display: block; overflow: visible; }
+.grafico-semanas .grade { stroke: var(--line); stroke-width: 1; }
+.grafico-semanas .eixo-base { stroke: var(--line-strong); stroke-width: 1; }
+.grafico-semanas .eixo-texto { fill: var(--muted); font-size: 11px; font-family: var(--fonte-texto), sans-serif; }
+.grafico-semanas .alvo { fill: transparent; }
+.grafico-semanas .coluna-estudo { fill: var(--serie-1); opacity: .72; }
+.grafico-semanas .coluna-atual { fill: var(--serie-1); }
+.grafico-semanas .coluna:hover .alvo { fill: var(--soft); }
+.grafico-semanas .marca-planejado { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3; stroke-linecap: round; }
+.legenda-semanas { display: flex; gap: 16px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); margin-top: 6px; }
+.legenda-semanas > span { display: inline-flex; align-items: center; gap: 6px; }
+.amostra { display: inline-block; width: 14px; height: 10px; border-radius: 3px; }
+.amostra-estudo { background: var(--serie-1); }
+.amostra-planejado { height: 0; border-top: 2px dashed var(--ink); border-radius: 0; }
+.tabela-dados { margin-top: 10px; font-size: .88rem; }
+.tabela-dados summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+.tabela-dados table { margin-top: 8px; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ---------- Telas de acesso (entrar, nova senha, guia) ---------- */
 .acesso { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 32px 16px; }

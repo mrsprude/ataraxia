@@ -53,6 +53,8 @@ export interface BlocoRepository {
 export interface SessaoRepository {
   /** Sessões com data a partir de "AAAA-MM-DD" (inclusive), da mais recente para a mais antiga. */
   listarDesde(data: string): Promise<SessaoDetalhada[]>;
+  /** Sessões de um único dia. */
+  listarDoDia(data: string): Promise<SessaoDetalhada[]>;
   /** Devolve o id da sessão criada. */
   criar(dados: DadosSessao): Promise<string>;
   editar(id: string, dados: DadosSessao): Promise<void>;

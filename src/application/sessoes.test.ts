@@ -15,6 +15,7 @@ function repos() {
   const chamadas: unknown[][] = [];
   const sessoes: SessaoRepository = {
     listarDesde: async () => [],
+    listarDoDia: async () => [],
     criar: async (d: DadosSessao) => {
       chamadas.push(["criar", d]);
       return SESSAO;

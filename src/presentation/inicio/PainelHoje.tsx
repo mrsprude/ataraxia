@@ -17,13 +17,15 @@ import {
   situacaoDosBlocos,
   somarDias,
 } from "@/domain/sessao";
+import { type Frequencia, rotuloDias } from "@/domain/frequencia";
+import { buscarFrequencia } from "@/infrastructure/api/frequenciaApi";
 import { SupabaseBlocoRepository } from "@/infrastructure/repositorios/blocoRepository";
 import { SupabasePlanoRepository } from "@/infrastructure/repositorios/planoRepository";
 import { SupabaseSessaoRepository } from "@/infrastructure/repositorios/sessaoRepository";
 import { createClient } from "@/infrastructure/supabase/client";
-import { EmBreve } from "../EmBreve";
 import { PontoCor } from "../planos/Progresso";
 import { JanelaRegistrar, type PedidoRegistro } from "../sessoes/JanelaRegistrar";
+import { CardRitmo } from "./CardRitmo";
 
 const DIAS_RECENTES = 14;
 
@@ -34,6 +36,23 @@ export function PainelHoje() {
   const [erro, setErro] = useState<string | null>(null);
   const [pedido, setPedido] = useState<PedidoRegistro | null>(null);
   const [hoje, setHoje] = useState(() => dataLocal(new Date()));
+  const [mes, setMes] = useState(() => dataLocal(new Date()).slice(0, 7));
+  const [freq, setFreq] = useState<Frequencia | null>(null);
+  const [erroFreq, setErroFreq] = useState<string | null>(null);
+
+  // A frequência vem da função Python; se ela falhar, o resto da tela continua funcionando.
+  const carregarFrequencia = useCallback(async (chave: string) => {
+    try {
+      setFreq(await buscarFrequencia(createClient(), chave));
+      setErroFreq(null);
+    } catch (e) {
+      setErroFreq(e instanceof Error ? e.message : "Erro ao calcular a frequência.");
+    }
+  }, []);
+
+  useEffect(() => {
+    void carregarFrequencia(mes);
+  }, [carregarFrequencia, mes]);
 
   const carregar = useCallback(async () => {
     const agora = dataLocal(new Date());
@@ -57,6 +76,10 @@ export function PainelHoje() {
   useEffect(() => {
     void carregar();
   }, [carregar]);
+
+  async function aposRegistrar() {
+    await Promise.all([carregar(), carregarFrequencia(mes)]);
+  }
 
   const porId = useMemo(() => new Map((planos ?? []).map((p) => [p.id, p])), [planos]);
   const blocosHoje = blocosDoDia(blocos, diaDaSemanaDaData(hoje));
@@ -84,13 +107,17 @@ export function PainelHoje() {
           </div>
           <div className="periodo">
             <span className="periodo-nome">Frequência</span>
-            <span className="periodo-numero">—</span>
-            <span className="periodo-info">dias seguidos (etapa 6)</span>
+            <span className="periodo-numero">{freq ? freq.sequenciaAtual : "—"}</span>
+            <span className="periodo-info">
+              {freq ? `${freq.sequenciaAtual === 1 ? "dia seguido" : "dias seguidos"}${!freq.estudouHoje && freq.sequenciaAtual > 0 ? " · estude hoje para somar" : ""}` : "dias seguidos"}
+            </span>
           </div>
           <div className="periodo">
             <span className="periodo-nome">Melhor frequência</span>
-            <span className="periodo-numero">—</span>
-            <span className="periodo-info">seu recorde (etapa 6)</span>
+            <span className="periodo-numero">{freq ? freq.melhorSequencia : "—"}</span>
+            <span className="periodo-info">
+              {freq ? (freq.melhorSequencia > 0 && freq.melhorSequencia === freq.sequenciaAtual ? "você está no seu recorde!" : `recorde: ${rotuloDias(freq.melhorSequencia)}`) : "seu recorde"}
+            </span>
           </div>
         </div>
       </section>
@@ -183,9 +210,9 @@ export function PainelHoje() {
         </div>
       )}
 
-      <EmBreve etapa="etapa 6">Aqui vão aparecer o calendário do mês e a sua frequência de estudos.</EmBreve>
+      {!semPlanos && <CardRitmo freq={freq} erro={erroFreq} planos={planos} onTrocarMes={setMes} />}
 
-      <JanelaRegistrar pedido={pedido} planos={planos} onFechar={() => setPedido(null)} onSalvo={carregar} />
+      <JanelaRegistrar pedido={pedido} planos={planos} onFechar={() => setPedido(null)} onSalvo={aposRegistrar} />
     </>
   );
 }

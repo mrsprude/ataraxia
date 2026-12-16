@@ -22,7 +22,8 @@ npm run dev          # terminal 1: Next.js em http://localhost:3000
 python3 dev_api.py   # terminal 2: funções Python em http://127.0.0.1:8000
 ```
 
-O Next.js encaminha `/api/*` para o servidor Python local. Não usar `vercel dev`.
+O Next.js encaminha `/api/*` para o servidor Python local (o Início precisa dele para a frequência).
+Depois de mudar arquivos em `api/` ou `backend/`, reiniciar o `python3 dev_api.py`. Não usar `vercel dev`.
 
 ## Testes e checagens
 
@@ -51,7 +52,8 @@ O Next.js encaminha `/api/*` para o servidor Python local. Não usar `vercel dev
   fontes Inter e Fraunces (`next/font`), ícones SVG próprios em `src/presentation/Icone.tsx` (ADR 0002).
 - Gráficos e cores de plano: componentes próprios em SVG, sem biblioteca; cores `--serie-1..6` validadas
   para daltonismo (ADR 0004). A cor nunca aparece sozinha: o nome do plano vai sempre escrito ao lado.
-- Tempo de estudo em **minutos (inteiro)**; datas no fuso `America/Sao_Paulo`.
+- Tempo de estudo em **minutos (inteiro)**; datas no fuso `America/Sao_Paulo` (no Python: UTC-3 fixo).
+- Frequência: regra "folga não quebra" (ADR 0007), calculada em `backend/domain/frequencia.py`.
 - Banco: toda mudança vira nova migration numerada em `supabase/migrations/` (`001_...`).
   Nunca editar migrations já rodadas. Toda tabela nasce com RLS por `user_id = auth.uid()`.
 

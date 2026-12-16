@@ -24,10 +24,15 @@ export class SupabaseSessaoRepository implements SessaoRepository {
   constructor(private readonly db: SupabaseClient) {}
 
   async listarDesde(data: string): Promise<SessaoDetalhada[]> {
-    const { data: linhas, error } = await this.db
-      .from("sessoes_estudo")
-      .select(`${CAMPOS}, aulas(titulo)`)
-      .gte("data", data)
+    return this.listar((q) => q.gte("data", data));
+  }
+
+  async listarDoDia(data: string): Promise<SessaoDetalhada[]> {
+    return this.listar((q) => q.eq("data", data));
+  }
+
+  private async listar(filtrar: (q: ReturnType<typeof this.consulta>) => ReturnType<typeof this.consulta>): Promise<SessaoDetalhada[]> {
+    const { data: linhas, error } = await filtrar(this.consulta())
       .order("data", { ascending: false })
       .order("criado_em", { ascending: false });
     if (error) falhou("carregar os estudos");
@@ -37,6 +42,10 @@ export class SupabaseSessaoRepository implements SessaoRepository {
       const aula = Array.isArray(l.aulas) ? l.aulas[0] : l.aulas;
       return { ...sessaoDoBanco(l), aulaTitulo: aula?.titulo ?? null };
     });
+  }
+
+  private consulta() {
+    return this.db.from("sessoes_estudo").select(`${CAMPOS}, aulas(titulo)`);
   }
 
   async criar(dados: DadosSessao): Promise<string> {

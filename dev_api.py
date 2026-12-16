@@ -40,11 +40,13 @@ class Roteador(BaseHTTPRequestHandler):
             self.send_error(404)
             return
         modulo = importlib.import_module(nome)
-        metodo = getattr(modulo.handler, "do_" + self.command, None)
-        if metodo is None:
+        if not hasattr(modulo.handler, "do_" + self.command):
             self.send_error(405)
             return
-        metodo(self)
+        # A requisição já foi lida por este objeto: ele "vira" o handler da função
+        # (mesma base BaseHTTPRequestHandler), assim os métodos auxiliares dela funcionam.
+        self.__class__ = modulo.handler
+        getattr(self, "do_" + self.command)()
 
     def do_GET(self) -> None:
         self._repassar()

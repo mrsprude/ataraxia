@@ -5,14 +5,18 @@ flowchart LR
   subgraph Front["Front (Next.js)"]
     app["src/app (rotas: entrar, boas-vindas, nova-senha, auth/*, (app)/*, planos/[id], planejamento)"] --> pres["src/presentation (telas, menu, guia, planos, planejamento, início, registrar estudo, gráficos SVG, ícones)"]
     pres --> appl["src/application (conta, guia, planos, aulas, blocos da semana, sessões)"]
-    appl --> dom["src/domain (perfil, plano, semana, sessão, contratos)"]
-    infra["src/infrastructure (Supabase: servicoConta, perfilRepository, planoRepository, blocoRepository, sessaoRepository, middleware)"] --> dom
+    appl --> dom["src/domain (perfil, plano, semana, sessão, frequência, contratos)"]
+    infra["src/infrastructure (Supabase: repositórios e middleware; api/frequenciaApi)"] --> dom
     pres --> infra
   end
-  subgraph Back["Funções Python (api/)"]
-    api["api/saude.py"] --> bdom["backend/domain/saude.py"]
+  subgraph Back["Funções Python (api/ → backend/)"]
+    api["api/frequencia.py, api/saude.py (handlers finos)"] --> bapp["backend/application/gerar_frequencia.py"]
+    bapp --> bdom["backend/domain/frequencia.py (sequência, recorde, mês, semanas)"]
+    binfra["backend/infrastructure/supabase_repo.py"] --> bdom
+    api --> binfra
   end
-  pres -. "/api/*" .-> api
+  infra -- "GET /api/frequencia + token" --> api
   db[("Supabase: auth, perfis, planos, aulas, blocos_estudo, sessoes_estudo")]
   infra --> db
+  binfra -- "token da pessoa (RLS)" --> db
 ```
