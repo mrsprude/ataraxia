@@ -6,7 +6,7 @@
 | 2a | Acesso no código: entrar, criar conta, esqueci a senha, sair, guia de primeiro acesso, migration 001 | concluída |
 | 2b | Contas: Supabase (migration 001 + URLs), GitHub público `mrsprude/ataraxia`, Vercel (variáveis + deploy) | concluída |
 | 3 | Planos de estudo (Faculdade, Inglês, Pythonando…) com aulas, módulos, progresso e cores validadas | concluída |
-| 4 | Planejamento semanal: semana-modelo com blocos por dia, copiar dia, totais e gráfico por plano | concluída (aguardando migration 003 e validação) |
+| 4 | Planejamento semanal: semana-modelo com blocos por dia, copiar dia, totais e gráfico por plano | concluída |
 | 5 | Registro de estudo ("estudei X por Y minutos") | planejada |
 | 6 | Home: resumo do dia, calendário do mês, frequência e melhor frequência (gráficos validados para daltonismo) | planejada |
 | 7 | Revisões espaçadas geradas a partir do que foi estudado | planejada |
