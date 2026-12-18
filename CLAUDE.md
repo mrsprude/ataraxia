@@ -12,8 +12,8 @@ Subtítulo: "Planejamento e foco sem ruído". Logo: "at".
 - Hospedagem: Vercel, ligada ao GitHub público `mrsprude/ataraxia` (portfólio: nada de dado pessoal no repositório)
   (na Vercel só existem `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`; mudou variável → Redeploy)
   (push no `main` = Production; push em outro branch = Preview)
-- Migrations rodadas no Supabase: `001_perfis.sql`, `002_planos.sql`, `003_planejamento.sql`, `004_sessoes.sql`, `005_revisoes.sql`.
-- Agendas: link `.ics` assinável pelo Google Agenda e pelo iCloud (só do Ataraxia para a agenda) — etapa 9
+- Migrations rodadas no Supabase: `001_perfis.sql`, `002_planos.sql`, `003_planejamento.sql`, `004_sessoes.sql`, `005_revisoes.sql`. Pendente: `006_agendas.sql`.
+- Agendas: link `.ics` assinável pelo Google Agenda e pelo iCloud (só do Ataraxia para a agenda; ADR 0010)
 
 ## Como rodar local (dois terminais, no WSL, em `/home/melli/ataraxia`)
 
@@ -37,6 +37,8 @@ Depois de mudar arquivos em `api/` ou `backend/`, reiniciar o `python3 dev_api.p
 - **Nunca** pedir, ler ou usar a Secret key do Supabase (`sb_secret_...`) nem chave de administrador.
 - Nunca colocar chaves no código, em commits ou em logs. Não abrir `.env` / `.env.local`.
 - A função Python chama o Supabase com o token do usuário logado, para a RLS continuar valendo.
+  Única exceção: `api/agenda.py` (o Google e o iCloud não fazem login) usa o código secreto e a função
+  `agenda_por_codigo` do banco, que só devolve os dados do dono do código. Nunca registrar o código em logs.
 
 ## Regras de arquitetura
 

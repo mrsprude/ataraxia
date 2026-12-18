@@ -13,6 +13,7 @@ const ITENS: { href: string; rotulo: string; icone: NomeIcone }[] = [
   { href: "/planos", rotulo: "Planos de estudo", icone: "planos" },
   { href: "/planejamento", rotulo: "Planejamento", icone: "planejamento" },
   { href: "/revisoes", rotulo: "Revisões", icone: "revisoes" },
+  { href: "/agenda", rotulo: "Agenda", icone: "agenda" },
 ];
 
 export function MenuLateral() {

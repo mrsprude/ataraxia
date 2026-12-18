@@ -67,6 +67,14 @@ erDiagram
     timestamptz feita_em "null = pendente"
     text resultado "revisei | dificil"
   }
+  AGENDAS {
+    uuid user_id PK "um link por pessoa"
+    text codigo "secreto, 64 caracteres, sorteado pelo banco"
+    timestamptz criado_em
+  }
 ```
 
 Toda tabela com `user_id` e RLS `user_id = auth.uid()`.
+
+A função `agenda_por_codigo(codigo)` lê sem login (para o `.ics`) e devolve só os blocos com horário
+de planos ativos e as revisões pendentes do dono do código (ADR 0010).

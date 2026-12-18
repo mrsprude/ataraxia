@@ -12,7 +12,7 @@ flowchart LR
   end
   subgraph Vercel
     next["Next.js: páginas, login, manifesto e ícones"]
-    py["Funções Python: /api/frequencia, /api/saude"]
+    py["Funções Python: /api/frequencia, /api/agenda, /api/saude"]
   end
   subgraph Supabase
     auth["Login (email e senha)"]
@@ -25,5 +25,6 @@ flowchart LR
   next -- "sessão e perfil" --> auth
   next --> db
   py -- "token da pessoa" --> db
-  agenda["Google Agenda / iCloud (planejado)"] -. "link .ics (planejado)" .-> py
+  agenda["Google Agenda / iCloud"] -- "link .ics com código secreto" --> py
+  py -- "agenda_por_codigo (sem login)" --> db
 ```

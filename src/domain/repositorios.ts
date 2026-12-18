@@ -74,3 +74,12 @@ export interface RevisaoRepository {
   excluir(id: string): Promise<void>;
   temPendenteDaAula(aulaId: string): Promise<boolean>;
 }
+
+export interface AgendaRepository {
+  /** Código secreto do link, ou null se a agenda está desativada. */
+  meuCodigo(): Promise<string | null>;
+  /** Cria a agenda com um código novo, sorteado pelo banco, e devolve o código. */
+  ativar(): Promise<string>;
+  /** Apaga o código: o link para de funcionar. */
+  desativar(): Promise<void>;
+}

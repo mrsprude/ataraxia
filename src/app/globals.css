@@ -405,6 +405,16 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .link-revisoes { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--ink); font-weight: 600; font-size: .9rem; }
 .link-revisoes:hover { background: color-mix(in srgb, var(--accent-soft) 70%, var(--accent) 12%); }
 
+/* ---------- Agenda (.ics) ---------- */
+.agenda-card { display: flex; flex-direction: column; gap: 12px; }
+.agenda-card h2, .agenda-card p { margin: 0; }
+.agenda-card ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.agenda-link { display: flex; gap: 8px; flex-wrap: wrap; }
+.agenda-link input { flex: 1 1 240px; font-size: .85rem; }
+.agenda-passos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 16px; }
+.agenda-passos .card { margin-bottom: 0; }
+.botao-link { display: inline-block; padding: 8px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+
 /* ---------- Telas de acesso (entrar, nova senha, guia) ---------- */
 .acesso { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 32px 16px; }
 .acesso-marca { display: flex; align-items: center; gap: 12px; }
