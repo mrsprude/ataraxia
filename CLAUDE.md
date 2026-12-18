@@ -52,6 +52,8 @@ Depois de mudar arquivos em `api/` ou `backend/`, reiniciar o `python3 dev_api.p
   fontes Inter e Fraunces (`next/font`), ícones SVG próprios em `src/presentation/Icone.tsx` (ADR 0002).
 - Gráficos e cores de plano: componentes próprios em SVG, sem biblioteca; cores `--serie-1..6` validadas
   para daltonismo (ADR 0004). A cor nunca aparece sozinha: o nome do plano vai sempre escrito ao lado.
+- App instalável (PWA, ADR 0009): `src/app/manifest.ts`, `public/sw.js` (não guarda dados) e ícones gerados por
+  `scripts/gerar_icones.py`.
 - Tempo de estudo em **minutos (inteiro)**; datas no fuso `America/Sao_Paulo` (no Python: UTC-3 fixo).
 - Frequência: regra "folga não quebra" (ADR 0007), calculada em `backend/domain/frequencia.py`.
 - Banco: toda mudança vira nova migration numerada em `supabase/migrations/` (`001_...`).

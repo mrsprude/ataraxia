@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icone, type NomeIcone } from "./Icone";
+import { InstalarApp } from "./InstalarApp";
 import { Marca } from "./Marca";
 
 const ITENS: { href: string; rotulo: string; icone: NomeIcone }[] = [
@@ -33,6 +34,7 @@ export function MenuLateral() {
         })}
       </nav>
       <div className="sidebar-rodape">
+        <InstalarApp />
         <form action="/auth/sair" method="post">
           <button className="ghost" type="submit">
             <Icone nome="sair" tamanho={16} />

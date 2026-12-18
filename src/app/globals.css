@@ -100,7 +100,7 @@ h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
 .sidebar nav a:hover { background: var(--soft); }
 .sidebar nav a.ativo { background: var(--accent-soft); font-weight: 600; }
 .sidebar nav a.ativo .icone { color: var(--accent); }
-.sidebar-rodape { padding-top: 14px; border-top: 1px solid var(--line); }
+.sidebar-rodape { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
 .sidebar-rodape button { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .conteudo { padding: 36px 40px 56px; max-width: 1120px; width: 100%; }
 
@@ -116,7 +116,7 @@ h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
   .marca-textos { display: none; }
   .sidebar nav { flex-direction: row; flex: none; }
   .sidebar nav a { white-space: nowrap; padding: 7px 10px; gap: 6px; font-size: .9rem; }
-  .sidebar-rodape { padding-top: 0; border-top: 0; margin-left: auto; }
+  .sidebar-rodape { flex-direction: row; padding-top: 0; border-top: 0; margin-left: auto; }
   .sidebar-rodape button { width: auto; padding: 6px 10px; white-space: nowrap; }
   .conteudo { padding: 22px 16px 44px; }
 }
@@ -434,6 +434,16 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .ponto.ativo { width: 22px; background: var(--accent); }
 .guia-acoes { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .guia-acoes-dir { display: flex; gap: 8px; }
+
+/* ---------- Entalhe do celular (app instalado) ---------- */
+/* env(safe-area-inset-*) = espaço do recorte da tela; vale 0 onde não há recorte. */
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+.conteudo { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+.acesso { padding-top: calc(32px + env(safe-area-inset-top)); padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+@media (max-width: 760px) {
+  .sidebar { padding-top: calc(8px + env(safe-area-inset-top)); }
+  .conteudo { padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
+}
 
 /* ---------- Movimento suave ---------- */
 /* As páginas entram com um leve deslize; quem pede menos movimento no sistema fica sem animação. */
