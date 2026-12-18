@@ -3,10 +3,10 @@
 ```mermaid
 flowchart LR
   subgraph Front["Front (Next.js)"]
-    app["src/app (rotas: entrar, boas-vindas, nova-senha, auth/*, (app)/*, planos/[id], planejamento, revisoes, agenda)"] --> pres["src/presentation (telas, menu, guia, planos, planejamento, início, registrar estudo, revisões, agenda, gráficos SVG, ícones)"]
-    pres --> appl["src/application (conta, guia, planos, aulas, blocos da semana, sessões, revisões, agenda)"]
-    appl --> dom["src/domain (perfil, plano, semana, sessão, frequência, revisão, agenda, contratos)"]
-    infra["src/infrastructure (Supabase: repositórios e middleware; api/frequenciaApi)"] --> dom
+    app["src/app (rotas: entrar, boas-vindas, nova-senha, auth/*, (app)/*, planos/[id], planejamento, revisoes, agenda, foco)"] --> pres["src/presentation (telas, menu, guia, planos, planejamento, início, registrar estudo, revisões, agenda, foco, gráficos SVG, ícones)"]
+    pres --> appl["src/application (conta, guia, planos, aulas, blocos da semana, sessões, revisões, agenda, iniciar foco)"]
+    appl --> dom["src/domain (perfil, plano, semana, sessão, frequência, revisão, agenda, foco, contratos)"]
+    infra["src/infrastructure (Supabase: repositórios e middleware; api/frequenciaApi; navegador: foco guardado e som)"] --> dom
     pres --> infra
   end
   subgraph Back["Funções Python (api/ → backend/)"]

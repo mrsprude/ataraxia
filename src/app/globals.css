@@ -405,6 +405,28 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .link-revisoes { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--ink); font-weight: 600; font-size: .9rem; }
 .link-revisoes:hover { background: color-mix(in srgb, var(--accent-soft) 70%, var(--accent) 12%); }
 
+/* ---------- Modo foco ---------- */
+.em-foco .sidebar { display: none; }
+.em-foco .app { grid-template-columns: 1fr; }
+.em-foco .conteudo { max-width: none; display: grid; align-content: center; min-height: 100vh; padding-top: calc(22px + env(safe-area-inset-top)); }
+.foco-form { max-width: 520px; }
+.foco-explica { margin: 0; font-size: .9rem; }
+.foco-tempos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.foco-tela { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.foco-tela p { margin: 0; min-height: 1.5em; }
+.foco-plano { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.4rem; overflow-wrap: anywhere; }
+.foco-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.relogio { position: relative; width: min(320px, 78vw); aspect-ratio: 1; }
+.relogio svg { width: 100%; height: 100%; }
+.relogio circle { fill: none; stroke-width: 7; }
+.relogio-trilho { stroke: var(--accent-soft); }
+.relogio-anel { stroke: var(--accent); stroke-linecap: round; }
+.relogio-centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.relogio-tempo { font-size: clamp(3rem, 16vw, 4.4rem); line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.relogio-tempo.longo { font-size: clamp(2.3rem, 12vw, 3.4rem); }
+.hoje-acoes { display: flex; align-items: center; gap: 6px; flex: none; }
+.botao-link.pequeno { padding: 5px 11px; font-size: .82rem; }
+
 /* ---------- Agenda (.ics) ---------- */
 .agenda-card { display: flex; flex-direction: column; gap: 12px; }
 .agenda-card h2, .agenda-card p { margin: 0; }
@@ -413,7 +435,6 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .agenda-link input { flex: 1 1 240px; font-size: .85rem; }
 .agenda-passos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 16px; }
 .agenda-passos .card { margin-bottom: 0; }
-.botao-link { display: inline-block; padding: 8px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
 
 /* ---------- Telas de acesso (entrar, nova senha, guia) ---------- */
 .acesso { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 32px 16px; }

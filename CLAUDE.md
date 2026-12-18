@@ -57,6 +57,8 @@ Depois de mudar arquivos em `api/` ou `backend/`, reiniciar o `python3 dev_api.p
 - App instalável (PWA, ADR 0009): `src/app/manifest.ts`, `public/sw.js` (não guarda dados) e ícones gerados por
   `scripts/gerar_icones.py`.
 - Tempo de estudo em **minutos (inteiro)**; datas no fuso `America/Sao_Paulo` (no Python: UTC-3 fixo).
+- Modo foco (ADR 0011): regras em `src/domain/foco.ts`; o andamento fica no `localStorage` (só id do plano e horários),
+  calculado pelo horário de início. Só vira estudo quando a pessoa confirma em "Registrar estudo".
 - Frequência: regra "folga não quebra" (ADR 0007), calculada em `backend/domain/frequencia.py`.
 - Banco: toda mudança vira nova migration numerada em `supabase/migrations/` (`001_...`).
   Nunca editar migrations já rodadas. Toda tabela nasce com RLS por `user_id = auth.uid()`.

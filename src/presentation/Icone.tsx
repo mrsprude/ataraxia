@@ -1,7 +1,7 @@
 // Ícones do menu desenhados em SVG (traço simples, 24x24), sem biblioteca.
 // A cor vem do texto em volta (currentColor).
 
-export type NomeIcone = "inicio" | "planos" | "planejamento" | "revisoes" | "agenda" | "sair" | "instalar";
+export type NomeIcone = "inicio" | "foco" | "planos" | "planejamento" | "revisoes" | "agenda" | "sair" | "instalar";
 
 const DESENHOS: Record<NomeIcone, React.ReactNode> = {
   // Casa
@@ -10,6 +10,13 @@ const DESENHOS: Record<NomeIcone, React.ReactNode> = {
       <path d="M3 10.5 12 3l9 7.5" />
       <path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9" />
       <path d="M10 21v-6h4v6" />
+    </>
+  ),
+  // Cronômetro
+  foco: (
+    <>
+      <circle cx="12" cy="13.5" r="7.5" />
+      <path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M12 2.5V6" />
     </>
   ),
   // Livro aberto

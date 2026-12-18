@@ -10,6 +10,7 @@ import { Marca } from "./Marca";
 
 const ITENS: { href: string; rotulo: string; icone: NomeIcone }[] = [
   { href: "/inicio", rotulo: "Início", icone: "inicio" },
+  { href: "/foco", rotulo: "Foco", icone: "foco" },
   { href: "/planos", rotulo: "Planos de estudo", icone: "planos" },
   { href: "/planejamento", rotulo: "Planejamento", icone: "planejamento" },
   { href: "/revisoes", rotulo: "Revisões", icone: "revisoes" },

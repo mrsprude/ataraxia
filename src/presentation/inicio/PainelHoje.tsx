@@ -173,13 +173,20 @@ export function PainelHoje() {
                       {feito ? (
                         <span className="badge feito-badge">✓ Feito</span>
                       ) : (
-                        <button
-                          type="button"
-                          className="ghost pequeno"
-                          onClick={() => setPedido({ tipo: "novo", inicial: { planoId: bloco.planoId, minutos: bloco.minutos, data: hoje, nota: bloco.nota } })}
-                        >
-                          Feito
-                        </button>
+                        <span className="hoje-acoes">
+                          {p?.situacao === "ativo" && (
+                            <Link href={`/foco?plano=${p.id}`} className="botao-link pequeno" aria-label={`Focar em ${p.nome}`}>
+                              Focar
+                            </Link>
+                          )}
+                          <button
+                            type="button"
+                            className="ghost pequeno"
+                            onClick={() => setPedido({ tipo: "novo", inicial: { planoId: bloco.planoId, minutos: bloco.minutos, data: hoje, nota: bloco.nota } })}
+                          >
+                            Feito
+                          </button>
+                        </span>
                       )}
                     </li>
                   );
