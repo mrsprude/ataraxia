@@ -7,17 +7,13 @@ o que revisar e com que frequência.
 **[Abrir o app](https://endereco-do-app)**
 -->
 
-<!-- CAPTURAS: salve as imagens em docs/imagens/ e tire esta marcação de comentário.
-Use uma conta de demonstração, sem dados pessoais e sem mostrar o link da agenda.
-
 | Início | Modo foco |
 |---|---|
-| ![Tela Início com o resumo do dia](docs/imagens/inicio.png) | ![Tela do modo foco com o relógio](docs/imagens/foco.png) |
+| ![Tela Início com o resumo do dia](docs/imagens/inicio.png) | ![Tela do modo foco com a escolha do plano e dos tempos do Pomodoro](docs/imagens/foco.png) |
 
 | Planejamento semanal | Revisões |
 |---|---|
-| ![Semana com os blocos de estudo](docs/imagens/planejamento.png) | ![Lista de revisões para hoje](docs/imagens/revisoes.png) |
--->
+| ![Semana com os blocos de estudo](docs/imagens/planejamento.png) | ![Tela de revisões com os números de hoje e dos próximos 7 dias](docs/imagens/revisoes.png) |
 
 ## O que o app faz
 
