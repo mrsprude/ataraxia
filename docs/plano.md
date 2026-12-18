@@ -10,8 +10,8 @@
 | 5 | Registro de estudo: sessões com aula opcional, "Feito" nos blocos de hoje, estudos recentes | concluída |
 | 6 | Home: calendário do mês, frequência (folga não quebra) e recorde, calculados na função Python; gráfico das 8 semanas | concluída |
 | 7 | Revisões espaçadas (1, 7, 30 dias) agendadas ao registrar estudo; Revisei, Difícil, Adiar; avulsas | concluída |
-| 8 | App instalável (PWA): ícones, manifesto, service worker, botão "Instalar app", ajustes de celular | concluída (aguardando validação no celular) |
-| 9 | Agendas: link `.ics` secreto para Google Agenda e iCloud (blocos com horário e revisões); ativar, trocar e desativar | concluída (aguardando assinatura no Google ou iCloud) |
+| 8 | App instalável (PWA): ícones, manifesto, service worker, botão "Instalar app", ajustes de celular | concluída |
+| 9 | Agendas: link `.ics` secreto para Google Agenda e iCloud (blocos com horário e revisões); ativar, trocar e desativar | concluída |
 | 10 | Modo foco: cronômetro livre e Pomodoro; ao terminar abre o registro preenchido; botão "Focar" no Início | concluída |
 
 ## Observações
