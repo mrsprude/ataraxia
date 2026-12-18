@@ -10,6 +10,7 @@ Subtítulo: "Planejamento e foco sem ruído". Logo: "at".
 - Backend: funções Python em `api/` (Vercel Functions), só biblioteca padrão
 - Banco e login: Supabase (Postgres, login por email e senha, RLS)
 - Hospedagem: Vercel, ligada ao GitHub público `mrsprude/ataraxia` (portfólio: nada de dado pessoal no repositório)
+  Site oficial: https://ataraxia-gold.vercel.app
   (na Vercel só existem `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`; mudou variável → Redeploy)
   (push no `main` = Production; push em outro branch = Preview)
 - Migrations rodadas no Supabase: `001_perfis.sql`, `002_planos.sql`, `003_planejamento.sql`, `004_sessoes.sql`, `005_revisoes.sql`, `006_agendas.sql`.

@@ -3,9 +3,7 @@
 **Planejamento e foco sem ruído.** Um app para organizar os estudos: o que estudar, quando estudar,
 o que revisar e com que frequência.
 
-<!-- SITE: quando quiser divulgar, coloque aqui o endereço publicado, assim:
-**[Abrir o app](https://endereco-do-app)**
--->
+**[Abrir o app](https://ataraxia-gold.vercel.app)** (é preciso criar uma conta gratuita)
 
 | Início | Modo foco |
 |---|---|
